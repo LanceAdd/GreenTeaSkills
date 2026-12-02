@@ -11,6 +11,7 @@
 - `skills/gt-output-style` — 统一回复写法：先给结论，位置紧跟关键代码片段，不写过程废话；PR 审查先给总结论，问题按严重程度排序。
 - `skills/gt-go-linux-env` — 宿主是 Windows/macOS 或工具链不完整时，在 Linux 容器里跑 Go 编译、测试、-race、基准、覆盖率：先探测宿主能力，快检查留本机、容器只做本机做不了的；挂模块缓存 + TZ + MSYS_NO_PATHCONV，环境类失败先在基线复跑再归因。
 - `skills/gt-network-proxy` — 外网 HTTPS 需本地代理时的排障流程：先探针确认代理，只给失败命令加 HTTP(S)_PROXY，git 优先 SSH 或单命令 -c http.proxy，Go 用 GOPROXY/离线缓存；不写死地址和凭据。
+- `skills/gt-reference-sources` — 需要借鉴或对照外部实现时优先用本地源码：记忆里已登记的直接命中；没有先问用户，确需拉取就在仓库外浅克隆并登记路径/版本；引用带 file:line，不把参考源码放进项目。
 
 ## 场景路由
 
@@ -25,6 +26,7 @@
 | 所有用户可见回复，含 PR 审查输出 | `gt-output-style` |
 | Go 验证需要 Linux 语义、-race、CI 对齐或可复现基准 | `gt-go-linux-env` |
 | git/gh/curl/下载命令因网络代理失败 | `gt-network-proxy` |
+| 需要借鉴或对照外部库、框架、协议实现 | `gt-reference-sources` |
 
 多个场景可以同时适用。项目专属 skill 安装后补进项目自己的 CLAUDE.md 路由。
 
