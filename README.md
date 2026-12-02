@@ -9,6 +9,7 @@
 - `skills/gt-constant-extraction` — 编写、修改或审阅时，改动碰到字符串或数字字面量（含改动行上原有的）：先盘点，再判断是否提取为常量，以及放在哪、怎么命名。
 - `skills/gt-comment-cleanup` — 清理注释：代码足够清晰就不写注释；删复述、历史、过时内容，只留代码看不出来的约束和原因。
 - `skills/gt-output-style` — 统一回复写法：先给结论，位置紧跟关键代码片段，不写过程废话；PR 审查先给总结论，问题按严重程度排序。
+- `skills/gt-go-linux-env` — 宿主是 Windows/macOS 或工具链不完整时，在 Linux 容器里跑 Go 编译、测试、-race、基准、覆盖率：先探测宿主能力，快检查留本机、容器只做本机做不了的；挂模块缓存 + TZ + MSYS_NO_PATHCONV，环境类失败先在基线复跑再归因。
 
 ## 场景路由
 
@@ -21,6 +22,7 @@
 | 清理或审查注释，含每次改动后审查涉及的注释 | `gt-comment-cleanup` |
 | 编写、修改或审阅时改动碰到字符串或数字字面量，含改动行上原有的 | `gt-constant-extraction` |
 | 所有用户可见回复，含 PR 审查输出 | `gt-output-style` |
+| Go 验证需要 Linux 语义、-race、CI 对齐或可复现基准 | `gt-go-linux-env` |
 
 多个场景可以同时适用。项目专属 skill 安装后补进项目自己的 CLAUDE.md 路由。
 
