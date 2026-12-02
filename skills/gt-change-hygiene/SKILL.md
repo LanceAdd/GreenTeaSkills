@@ -4,20 +4,20 @@ description: >-
   How to iterate on a change and respond to review feedback without carrying history or
   drift. MUST use when editing existing code, answering review comments, or touching a
   value, tag, parser, serializer, or validation that another layer also interprets,
-  even when the user never mentions compatibility or history. Do this: before writing
-  compatibility code or a special-case rejection, check whether the old behavior was
-  ever released; after the edit, review the diff and delete unreleased intermediate
-  branches, flags, tests, and historical comments; keep only the final design; define
-  each cross-layer rule once; keep each tag value semantically orthogonal; verify a
-  review's premises before accepting its conclusions. This is an agent procedure, not
-  a tutorial to explain to the user.
+  even when the user never mentions compatibility or history. Do this: check the release
+  line, then ask the user once per change whether historical compatibility is required,
+  with the facts and a default recommendation; after the edit, review the diff and
+  delete unreleased intermediate branches, flags, tests, and historical comments; keep
+  only the final design; define each cross-layer rule once; keep each tag value
+  semantically orthogonal; verify a review's premises before accepting its conclusions.
+  This is an agent procedure, not a tutorial to explain to the user.
 ---
 
 # 怎么回改一个改动
 
-先判定这个改动对外存在过没有，再决定要不要兼容、要不要留痕。最终源码只呈现最终设计。
+先判定这个改动对外存在过没有，再向用户确认一次兼容策略，然后决定要不要兼容、要不要留痕。最终源码只呈现最终设计。
 
-1. 查发布线：这个行为进过 release 吗？从哪个版本开始？谁可能依赖？
+1. 查发布线：这个行为进过 release 吗？从哪个版本开始？谁可能依赖？开始改动或提出设计时，把查到的发布线、影响面和默认建议一起给用户，问一次：这次要不要历史兼容，还是完全没有历史包袱。回答应用到本次全部改动，后续编辑不再重复问，并写进改动说明或 PR 描述。
 2. 没发过的中间形态不是兼容基线。源码只留最终设计；被最终设计取代的分支、标记和测试删掉。不写迁移层，不为中间形态加特殊拒绝，不在注释或测试里写「旧值」「旧行为」。
 3. 没发过，就把旧标记还原成普通输入：它只是不再有特殊含义，和其他未识别的值一样处理，不单独开分支。
 4. 发过版，才需要兼容：写清楚影响窗口、受影响用户和回退方式，兼容代码本身也要有测试。
@@ -28,7 +28,7 @@ description: >-
 
 ## 判断
 
-- 想问「要不要加兼容或特例」时：先回答「旧行为发过版吗」。没发过，答案就是不要。
+- 想问「要不要加兼容或特例」时：先回答「旧行为发过版吗」，连同建议交给用户确认；用户确认的策略优先，按它执行。
 - 想写「old / legacy / 以前」的注释或测试时：删掉，改成对最终行为的描述。
 - 发现同一条规则在两处判断：合并成一个定义，两边引用同一常量或函数。
 - 新值能由字段类型推导出来：不要写进值里。既不重复信息，也不会和未来语法撞名。
