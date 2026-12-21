@@ -1,3 +1,31 @@
+# enums 示例
+
+## consts.go
+
+```go
+package enums
+
+const (
+	ZhCn = "zh-CN"
+	EnUs = "en-US"
+)
+```
+
+## enums_item.go
+
+```go
+package enums
+
+type EnumItem struct {
+	Index int    `json:"index" description:"枚举下标"`
+	Value any    `json:"value" description:"枚举值"`
+	Desc  string `json:"desc" description:"枚举描述"`
+}
+```
+
+## vessel_type.go
+
+```go
 package enums
 
 const VesselTypeEnums = "VesselTypeEnums"
@@ -68,3 +96,4 @@ func GetVesselTypeEnumItems(language ...string) []EnumItem {
 		{Index: 4, Value: VesselTypeOther.Code(), Desc: VesselTypeOther.Desc(language...)},
 	}
 }
+```

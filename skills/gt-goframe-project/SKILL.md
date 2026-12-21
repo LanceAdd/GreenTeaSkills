@@ -28,7 +28,7 @@ description: >-
 ## api/v1 实体
 
 - 一文件一对 Req/Res，结构体 `操作+Req/Res`；Req 嵌 `g.Meta` 声明 path/method/tags/summary，需鉴权加 `login:"true"`；字段带 `json`（camelCase）/`dc`/`v` 标签。
-- 列表响应用切片别名（`type XxxRes = []*XxxItem`），不包 list 字段；状态/类型用枚举（写法见 `examples/enums/`），业务数据用强类型结构，不用裸 string/int。
+- 列表响应用切片别名（`type XxxRes = []*XxxItem`），不包 list 字段；状态/类型用枚举（写法见 `examples/enums.md`），业务数据用强类型结构，不用裸 string/int。
 
 ## gdb / dao
 
@@ -50,6 +50,6 @@ description: >-
 
 ## 错误码
 
-- 每个服务 `internal/exception` 用 `apiError(code, msg)` 注册业务码，boot 启动时调 `exception.LogDuplicates(ctx)` 查重，实现见 `examples/exception/`；业务码不用 HTTP 风格，各服务独占号段、跨服务不撞码。
+- 每个服务 `internal/exception` 用 `apiError(code, msg)` 注册业务码，boot 启动时调 `exception.LogDuplicates(ctx)` 查重，实现见 `examples/exception.md`；业务码不用 HTTP 风格，各服务独占号段、跨服务不撞码。
 - logic 中先 `g.Log().Errorf` 记底层错误，再 `gerror.NewCode(exception.Xxx)` 返回；禁止把 `gerror.Wrap` 直接返回给 API（会变成通用 code 50 且泄露内部错误文本）。
 - 用户可见消息写在码定义里，调用处不覆盖；具体业务校验拆专属码，失去引用的通用码即删。
