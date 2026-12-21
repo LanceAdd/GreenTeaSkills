@@ -3,11 +3,11 @@ name: gt-goframe-project
 description: >-
   GoFrame business project conventions: controller/service/logic layering and
   the gf gen workflow, api/v1 request/response entities, gdb dao/do/entity
-  access, gredis usage, and business error codes. MUST use when writing,
-  editing, or reviewing code in a GoFrame business project that touches
-  api/v1 entities, controllers, services, logic, dao/do/entity, gf gen
-  commands, redis access, or exception error codes. Not for developing the
-  GoFrame framework itself.
+  access, SQL table design, gredis usage, and business error codes. MUST use
+  when writing, editing, or reviewing code in a GoFrame business project that
+  touches api/v1 entities, controllers, services, logic, dao/do/entity, SQL
+  table design, gf gen commands, redis access, or exception error codes. Not
+  for developing the GoFrame framework itself.
 ---
 
 # GoFrame 业务项目开发规范
@@ -28,6 +28,11 @@ description: >-
 
 - 带 `deleted_at` 的表依赖 ORM 自动软删除过滤，查询不手写 `deleted_at` 条件；需要物理删除用 `Unscoped().Delete()`。
 - 读 entity、写 do；do 字段为 `any`，统一 `Data(&do.Xxx{...}).OmitNil()` 局部更新（不用 OmitEmpty）；`created_at/updated_at/deleted_at` 由 gdb 自动维护不赋值；显式置 NULL 用 `g.Map{"col": nil}`；状态/类型赋枚举 `.Code()` 字符串。
+
+## SQL 表设计
+
+- 字符串列默认 `VARCHAR(255)`，不按内容预估缩短为 `VARCHAR(16)` 之类，除非明确指定其他长度。
+- 单字段唯一索引写成列上的行内 `UNIQUE`，复合唯一才用表级 `UNIQUE KEY`。
 
 ## gredis
 
