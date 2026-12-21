@@ -23,14 +23,44 @@ description: >-
 - service 是生成接口（`gf gen service`），实现在 logic 的 `sXxx`，由 `init()` 中 `service.RegisterXxx(&sXxx{})` 注册；logic 是唯一业务层，单表操作直接链式使用生成的 dao。
 - 手写数据访问层 `database/daos` + `database/rows` 是通用设计：查询出现联表/聚合或需要跨模块复用时引入——`daos` 放 ctx 为第一参数的包级函数，返回 rows/entity 与 error（错误由调用方映射业务码），返回 slice 时 nil 归一化为空切片；`rows` 放联表/聚合投影的行类型，可带 json tag 直接充当 API 响应项。不要在 logic 里堆复杂查询，也不要另起 repository 层。示例见 `examples/daos.md`。
 
-`internal/database/` 组织：
+- 后台长驻模块（推送、调度、接收等）放 `internal/modules/<name>/`，暴露 `Start(ctx)`，由 `internal/boot` 的 `init()` 启动。
+
+服务目录组织：
 
 ```
-internal/database/
-  generate/   # gf gen dao 输出（hack/config.yaml 的 path），含 dao/、dao/internal/、model/do/、model/entity/，勿手改
-  daos/       # 手写数据访问函数（ctx 第一参数，联表/聚合/跨模块复用）
-  rows/       # 手写投影行类型（联表/聚合结果，可带 json tag 充当 API 响应项）
+<service>/
+  main.go
+  config.yaml                  # 配置只读配置文件，不用环境变量覆盖
+  api/<模块>/{<模块>.go, v1/}   # 聚合接口生成；v1 手写 Req/Res
+  internal/
+    boot/                      # init 副作用：驱动空导入、LogDuplicates、启动 modules
+    cmd/                       # gcmd.Main、路由分组、中间件、Swagger
+    consts/                    # 常量（cache 前缀、ctx key、tag 等）
+    controller/<模块>/          # gf gen ctrl
+    service/                   # gf gen service
+    logic/<模块>/              # sXxx 业务实现与 init 注册
+    exception/                 # apiError 错误码注册
+    enums/                     # 服务专用枚举
+    database/
+      generate/                # gf gen dao 输出（hack/config.yaml 的 path），含 dao/、dao/internal/、model/do/、model/entity/，勿手改
+      daos/                    # 手写数据访问函数（ctx 第一参数，联表/聚合/跨模块复用）
+      rows/                    # 手写投影行类型（联表/聚合结果，可带 json tag 充当 API 响应项）
+    modules/<name>/            # 后台长驻模块（推送/调度/接收等）：暴露 Start(ctx)
+  hack/config.yaml             # gf CLI 生成/构建参数
+  sql/                         # 建表/变更 SQL
+  resource/                    # 静态资源
 ```
+
+多服务共享模块（go.work）：
+
+```
+<repo>/
+  go.work
+  <shared-module>/   # 跨服务共享：enums/、payload/、helper/resp/、models/ 等
+  <service>/ <service>/ ...
+```
+
+服务专用枚举放 `internal/enums/`，跨服务共用的放共享模块。
 
 ## 代码生成
 
