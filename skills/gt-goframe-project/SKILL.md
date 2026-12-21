@@ -6,11 +6,17 @@ description: >-
   access, SQL table design, gredis usage, and business error codes. MUST use
   when writing, editing, or reviewing code in a GoFrame business project that
   touches api/v1 entities, controllers, services, logic, dao/do/entity, SQL
-  table design, gf gen commands, redis access, or exception error codes. Not
-  for developing the GoFrame framework itself.
+  table design, gf gen commands, redis access, or exception error codes, or
+  when answering GoFrame framework behavior questions in the project. Not for
+  developing the GoFrame framework itself.
 ---
 
 # GoFrame 业务项目开发规范
+
+## 框架源码
+
+- 涉及 GoFrame 框架行为时以源码为准，不凭记忆猜；源码位置先用记忆或项目文档里已登记的，未登记就主动问开发者，得到位置后记入项目记忆。
+- 源码的获取、留存和引用格式按 gt-reference-sources。
 
 ## 分层
 
