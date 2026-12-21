@@ -1,14 +1,12 @@
 ---
 name: gt-goframe-project
 description: >-
-  GoFrame business project conventions: controller/service/logic layering and
-  the gf gen workflow, api/v1 request/response entities, gdb dao/do/entity
-  access, SQL table design, gredis usage, and business error codes. MUST use
-  when writing, editing, or reviewing code in a GoFrame business project that
-  touches api/v1 entities, controllers, services, logic, dao/do/entity, SQL
-  table design, gf gen commands, redis access, or exception error codes, or
-  when answering GoFrame framework behavior questions in the project. Not for
-  developing the GoFrame framework itself.
+  GoFrame business project conventions: project skeleton and startup wiring,
+  controller/service/logic layering with the gf gen workflow, api/v1
+  request/response entities, gdb dao/do/entity access, SQL table design,
+  gredis usage, and business error codes. MUST use when writing, editing, or
+  reviewing code, or answering GoFrame framework behavior questions, in a
+  GoFrame business project. Not for developing the GoFrame framework itself.
 ---
 
 # GoFrame 业务项目开发规范
@@ -24,14 +22,25 @@ description: >-
 - controller 只做一行转发 `service.X().Method(ctx, req)`，不写业务、不碰 dao/entity。
 - service 是生成接口（`gf gen service`），实现在 logic 的 `sXxx`，由 `init()` 中 `service.RegisterXxx(&sXxx{})` 注册；logic 是唯一业务层，单表操作直接链式使用生成的 dao。
 - 手写数据访问层 `database/daos` + `database/rows` 是通用设计：查询出现联表/聚合或需要跨模块复用时引入——`daos` 放 ctx 为第一参数的包级函数，返回 rows/entity 与 error（错误由调用方映射业务码）；`rows` 放联表/聚合投影的行类型。不要在 logic 里堆复杂查询，也不要另起 repository 层。
-- 生成流程：`api/<模块>/<模块>.go`、`internal/controller`、`internal/service`、`internal/database/generate` 由 gf CLI 生成勿手改；新增接口 = 手写 `api/*/v1` → `gf gen ctrl` → controller 填转发 → 实现 logic → `gf gen service`；表变更后 `gf gen dao`。`api/*/v1`、`internal/logic`、`internal/cmd`、`internal/boot` 手写。
+
+## 代码生成
+
+- `api/<模块>/<模块>.go`、`internal/controller`、`internal/service`、`internal/database/generate` 由 gf CLI 生成勿手改；新增接口 = 手写 `api/*/v1` → `gf gen ctrl` → controller 填转发 → 实现 logic → `gf gen service`；表变更后 `gf gen dao`。`api/*/v1`、`internal/logic`、`internal/cmd`、`internal/boot` 手写。
 - 生成与构建参数配 `hack/config.yaml`：`gfcli.gen.dao`（`link`、`path: ./internal/database/generate`、`stdTime/withTime/clear/noModelComment`）、`gfcli.build`（产物名/平台/path），示例见 `examples/hack-config.md`。
-- 启动装配：`main.go` 空导入 `internal/logic`（由 `gf gen service` 自动维护）后 `cmd.Main.Run(gctx.GetInitCtx())`；`internal/cmd` 空导入 `internal/boot`、`group.Bind` 各 controller 的 `NewV1()`、挂 `ghttp.MiddlewareHandlerResponse`；`internal/boot` 的 `init()` 做启动副作用（驱动空导入、`exception.LogDuplicates(ctx)`、后台任务启动），骨架见 `examples/boot.md`。
+
+## 启动装配
+
+- `main.go` 空导入 `internal/logic`（由 `gf gen service` 自动维护）后 `cmd.Main.Run(gctx.GetInitCtx())`。
+- `internal/cmd` 空导入 `internal/boot`、`group.Bind` 各 controller 的 `NewV1()`、挂 `ghttp.MiddlewareHandlerResponse`。
+- `internal/boot` 的 `init()` 做启动副作用（驱动空导入、`exception.LogDuplicates(ctx)`、后台任务启动）。
+- 骨架见 `examples/boot.md`。
 
 ## api/v1 实体
 
 - 一文件一对 Req/Res，结构体 `操作+Req/Res`；Req 嵌 `g.Meta` 声明 path/method/tags/summary，需鉴权加 `login:"true"`；字段带 `json`（camelCase）/`dc`/`v` 标签。
-- 对象响应结构体嵌 `g.Meta` 声明 `mime:"application/json"`；列表响应用切片别名（`type XxxRes = []*XxxItem`），不包 list 字段；分页/范围列表复用泛型响应体 `PageDataRes[T]`/`RangeDataRes[T]`/`CounterRes`（见 `examples/resp.md`）；状态/类型用枚举（写法见 `examples/enums.md`），业务数据用强类型结构，不用裸 string/int。
+- 对象响应结构体嵌 `g.Meta` 声明 `mime:"application/json"`。
+- 列表响应用切片别名（`type XxxRes = []*XxxItem`），不包 list 字段；分页/范围列表复用泛型响应体 `PageDataRes[T]`/`RangeDataRes[T]`/`CounterRes`（见 `examples/resp.md`）。
+- 状态/类型用枚举（写法见 `examples/enums.md`），业务数据用强类型结构，不用裸 string/int。
 
 ## gdb / dao
 
@@ -56,3 +65,11 @@ description: >-
 - 每个服务 `internal/exception` 用 `apiError(code, msg)` 注册业务码，boot 启动时调 `exception.LogDuplicates(ctx)` 查重，实现见 `examples/exception.md`；业务码不用 HTTP 风格，各服务独占号段、跨服务不撞码。
 - logic 中先 `g.Log().Errorf` 记底层错误，再 `gerror.NewCode(exception.Xxx)` 返回；禁止把 `gerror.Wrap` 直接返回给 API（会变成通用 code 50 且泄露内部错误文本）。
 - 用户可见消息写在码定义里，调用处不覆盖；具体业务校验拆专属码，失去引用的通用码即删。
+
+## 示例
+
+- `examples/boot.md` — main / cmd / boot 启动装配骨架
+- `examples/enums.md` — 枚举类型标准形态（Code/Desc/Check/EnumItems）
+- `examples/exception.md` — 错误码注册与启动查重实现
+- `examples/hack-config.md` — hack/config.yaml 的 build 与 gen.dao 配置
+- `examples/resp.md` — 分页/范围/计数泛型响应体

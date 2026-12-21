@@ -12,7 +12,7 @@
 - `skills/gt-go-linux-env` — 宿主是 Windows/macOS 或工具链不完整时，在 Linux 容器里跑 Go 编译、测试、-race、基准、覆盖率：先探测宿主能力，快检查留本机、容器只做本机做不了的；挂模块缓存 + TZ + MSYS_NO_PATHCONV，环境类失败先在基线复跑再归因。
 - `skills/gt-network-proxy` — 外网 HTTPS 需本地代理或大陆线路差（含限流）时的排障流程：网络不畅先问用户一次是否走代理，探针确认后只给失败命令加 HTTP(S)_PROXY（cargo/pip 等同样适用），不认环境变量的包管理器用自身配置或镜像源，git 优先 SSH 或单命令 -c http.proxy，Go 用 GOPROXY/离线缓存；不写死地址和凭据。
 - `skills/gt-reference-sources` — 需要借鉴或对照外部实现时优先用本地源码：记忆里已登记的直接命中；没有先问用户，确需拉取就在仓库外浅克隆并登记路径/版本；引用带 file:line，不把参考源码放进项目。
-- `skills/gt-goframe-project` — 开发基于 GoFrame 的业务项目时的规范：controller/service/logic 分层与 gf gen 流程、api/v1 Req/Res 实体、gdb dao/do/entity 用法、SQL 表设计、gredis 用法、业务错误码；框架行为以源码为准，源码位置未登记先问开发者并记入项目记忆；不适用于 GoFrame 框架本身。
+- `skills/gt-goframe-project` — 开发基于 GoFrame 的业务项目时的规范：gf init 骨架与启动装配、controller/service/logic 分层与 gf gen 流程、api/v1 Req/Res 实体、gdb dao/do/entity 用法、SQL 表设计、gredis 用法、业务错误码；框架行为以源码为准，源码位置未登记先问开发者并记入项目记忆；不适用于 GoFrame 框架本身。
 - `skills/gt-code-style` — Go 代码风格默认值：命名表意完整、不把 func 作为参数传入、删除没必要的边界兜底（fail fast）、配置只读配置文件不用环境变量覆盖；薄封装与注释分别交给 gt-code-shape 和 gt-comment-cleanup。
 
 ## 场景路由
