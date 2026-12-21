@@ -21,11 +21,20 @@ description: >-
 - 新项目骨架由 `gf init` 生成基线（`api/`、`internal/{cmd,consts,controller,dao,model,service}`、`hack/`、`manifest/`、`resource/`）；本规范的 logic 分层、`internal/database/generate`、`internal/boot` 在其上替换/扩展。
 - controller 只做一行转发 `service.X().Method(ctx, req)`，不写业务、不碰 dao/entity。
 - service 是生成接口（`gf gen service`），实现在 logic 的 `sXxx`，由 `init()` 中 `service.RegisterXxx(&sXxx{})` 注册；logic 是唯一业务层，单表操作直接链式使用生成的 dao。
-- 手写数据访问层 `database/daos` + `database/rows` 是通用设计：查询出现联表/聚合或需要跨模块复用时引入——`daos` 放 ctx 为第一参数的包级函数，返回 rows/entity 与 error（错误由调用方映射业务码）；`rows` 放联表/聚合投影的行类型。不要在 logic 里堆复杂查询，也不要另起 repository 层。
+- 手写数据访问层 `database/daos` + `database/rows` 是通用设计：查询出现联表/聚合或需要跨模块复用时引入——`daos` 放 ctx 为第一参数的包级函数，返回 rows/entity 与 error（错误由调用方映射业务码），返回 slice 时 nil 归一化为空切片；`rows` 放联表/聚合投影的行类型，可带 json tag 直接充当 API 响应项。不要在 logic 里堆复杂查询，也不要另起 repository 层。示例见 `examples/daos.md`。
+
+`internal/database/` 组织：
+
+```
+internal/database/
+  generate/   # gf gen dao 输出（hack/config.yaml 的 path），含 dao/、dao/internal/、model/do/、model/entity/，勿手改
+  daos/       # 手写数据访问函数（ctx 第一参数，联表/聚合/跨模块复用）
+  rows/       # 手写投影行类型（联表/聚合结果，可带 json tag 充当 API 响应项）
+```
 
 ## 代码生成
 
-- `api/<模块>/<模块>.go`、`internal/controller`、`internal/service`、`internal/database/generate` 由 gf CLI 生成勿手改；新增接口 = 手写 `api/*/v1` → `gf gen ctrl` → controller 填转发 → 实现 logic → `gf gen service`；表变更后 `gf gen dao`。`api/*/v1`、`internal/logic`、`internal/cmd`、`internal/boot` 手写。
+- `api/<模块>/<模块>.go`、`internal/controller`、`internal/service`、`internal/database/generate`（路径由 hack/config.yaml 的 path 指定）由 gf CLI 生成勿手改；controller 生成布局为 `internal/controller/<模块>/{<模块>.go, <模块>_new.go, <模块>_v1_<method>.go}`，重新生成不覆盖已填的方法；新增接口 = 手写 `api/*/v1` → `gf gen ctrl` → controller 填转发 → 实现 logic → `gf gen service`；表变更后 `gf gen dao`。`api/*/v1`、`internal/logic`、`internal/cmd`、`internal/boot` 手写。
 - 生成与构建参数配 `hack/config.yaml`：`gfcli.gen.dao`（`link`、`path: ./internal/database/generate`、`stdTime/withTime/clear/noModelComment`）、`gfcli.build`（产物名/平台/path），示例见 `examples/hack-config.md`。
 
 ## 启动装配
@@ -45,7 +54,8 @@ description: >-
 ## gdb / dao
 
 - 带 `deleted_at` 的表依赖 ORM 自动软删除过滤，查询不手写 `deleted_at` 条件；需要物理删除用 `Unscoped().Delete()`。
-- 读 entity、写 do；do 字段为 `any`，统一 `Data(&do.Xxx{...}).OmitNil()` 局部更新（不用 OmitEmpty）；`created_at/updated_at/deleted_at` 由 gdb 自动维护不赋值；显式置 NULL 用 `g.Map{"col": nil}`；状态/类型赋枚举 `.Code()` 字符串。
+- 读 entity、写 do，do 不放进 API 响应；do 字段为 `any`，无编译期类型校验，赋值类型须匹配列类型；统一 `Data(&do.Xxx{...}).OmitNil()` 局部更新（不用 OmitEmpty）；`created_at/updated_at/deleted_at` 由 gdb 自动维护不赋值；显式置 NULL 用 `g.Map{"col": nil}` 或 `gdb.Raw("NULL")`；状态/类型赋枚举 `.Code()` 字符串。
+- 批量插入用 `[]*do.Xxx`；do 的 `g.Meta orm:"table:...,do:true"` 自带表名，无需 `.Table()`。
 
 ## SQL 表设计
 
@@ -69,6 +79,7 @@ description: >-
 ## 示例
 
 - `examples/boot.md` — main / cmd / boot 启动装配骨架
+- `examples/daos.md` — daos 联表聚合函数与 rows 投影行类型
 - `examples/enums.md` — 枚举类型标准形态（Code/Desc/Check/EnumItems）
 - `examples/exception.md` — 错误码注册与启动查重实现
 - `examples/hack-config.md` — hack/config.yaml 的 build 与 gen.dao 配置
