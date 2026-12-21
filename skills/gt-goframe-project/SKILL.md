@@ -20,11 +20,13 @@ description: >-
 
 ## 分层
 
+- 新项目骨架由 `gf init` 生成基线（`api/`、`internal/{cmd,consts,controller,dao,model,service}`、`hack/`、`manifest/`、`resource/`）；本规范的 logic 分层、`internal/database/generate`、`internal/boot` 在其上替换/扩展。
 - controller 只做一行转发 `service.X().Method(ctx, req)`，不写业务、不碰 dao/entity。
 - service 是生成接口（`gf gen service`），实现在 logic 的 `sXxx`，由 `init()` 中 `service.RegisterXxx(&sXxx{})` 注册；logic 是唯一业务层，单表操作直接链式使用生成的 dao。
 - 手写数据访问层 `database/daos` + `database/rows` 是通用设计：查询出现联表/聚合或需要跨模块复用时引入——`daos` 放 ctx 为第一参数的包级函数，返回 rows/entity 与 error（错误由调用方映射业务码）；`rows` 放联表/聚合投影的行类型。不要在 logic 里堆复杂查询，也不要另起 repository 层。
 - 生成流程：`api/<模块>/<模块>.go`、`internal/controller`、`internal/service`、`internal/database/generate` 由 gf CLI 生成勿手改；新增接口 = 手写 `api/*/v1` → `gf gen ctrl` → controller 填转发 → 实现 logic → `gf gen service`；表变更后 `gf gen dao`。`api/*/v1`、`internal/logic`、`internal/cmd`、`internal/boot` 手写。
-- 启动装配：`main.go` 空导入 `internal/logic` 后 `cmd.Main.Run(gctx.GetInitCtx())`；`internal/cmd` 空导入 `internal/boot`、`group.Bind` 各 controller 的 `NewV1()`、挂 `ghttp.MiddlewareHandlerResponse`；`internal/boot` 的 `init()` 做启动副作用（驱动空导入、`exception.LogDuplicates(ctx)`、后台任务启动），骨架见 `examples/boot.md`。
+- 生成与构建参数配 `hack/config.yaml`：`gfcli.gen.dao`（`link`、`path: ./internal/database/generate`、`stdTime/withTime/clear/noModelComment`）、`gfcli.build`（产物名/平台/path），示例见 `examples/hack-config.md`。
+- 启动装配：`main.go` 空导入 `internal/logic`（由 `gf gen service` 自动维护）后 `cmd.Main.Run(gctx.GetInitCtx())`；`internal/cmd` 空导入 `internal/boot`、`group.Bind` 各 controller 的 `NewV1()`、挂 `ghttp.MiddlewareHandlerResponse`；`internal/boot` 的 `init()` 做启动副作用（驱动空导入、`exception.LogDuplicates(ctx)`、后台任务启动），骨架见 `examples/boot.md`。
 
 ## api/v1 实体
 
