@@ -1,0 +1,44 @@
+---
+name: gt-goframe-project
+description: >-
+  GoFrame business project conventions: controller/service/logic layering and
+  the gf gen workflow, api/v1 request/response entities, gdb dao/do/entity
+  access, gredis usage, and business error codes. MUST use when writing,
+  editing, or reviewing code in a GoFrame business project that touches
+  api/v1 entities, controllers, services, logic, dao/do/entity, gf gen
+  commands, redis access, or exception error codes. Not for developing the
+  GoFrame framework itself.
+---
+
+# GoFrame 业务项目开发规范
+
+## 分层
+
+- controller 只做一行转发 `service.X().Method(ctx, req)`，不写业务、不碰 dao/entity。
+- service 是生成接口（`gf gen service`），实现在 logic 的 `sXxx`，由 `init()` 中 `service.RegisterXxx(&sXxx{})` 注册；logic 是唯一业务层，单表操作直接链式使用生成的 dao。
+- 手写数据访问层 `database/daos` + `database/rows` 是通用设计：查询出现联表/聚合或需要跨模块复用时引入——`daos` 放 ctx 为第一参数的包级函数，返回 rows/entity 与 error（错误由调用方映射业务码）；`rows` 放联表/聚合投影的行类型。不要在 logic 里堆复杂查询，也不要另起 repository 层。
+- 生成流程：`api/<模块>/<模块>.go`、`internal/controller`、`internal/service`、`internal/database/generate` 由 gf CLI 生成勿手改；新增接口 = 手写 `api/*/v1` → `gf gen ctrl` → controller 填转发 → 实现 logic → `gf gen service`；表变更后 `gf gen dao`。`api/*/v1`、`internal/logic`、`internal/cmd`、`internal/boot` 手写。
+
+## api/v1 实体
+
+- 一文件一对 Req/Res，结构体 `操作+Req/Res`；Req 嵌 `g.Meta` 声明 path/method/tags/summary，需鉴权加 `login:"true"`；字段带 `json`（camelCase）/`dc`/`v` 标签。
+- 列表响应用切片别名（`type XxxRes = []*XxxItem`），不包 list 字段；状态/类型用枚举，业务数据用强类型结构，不用裸 string/int。
+
+## gdb / dao
+
+- 带 `deleted_at` 的表依赖 ORM 自动软删除过滤，查询不手写 `deleted_at` 条件；需要物理删除用 `Unscoped().Delete()`。
+- 读 entity、写 do；do 字段为 `any`，统一 `Data(&do.Xxx{...}).OmitNil()` 局部更新（不用 OmitEmpty）；`created_at/updated_at/deleted_at` 由 gdb 自动维护不赋值；显式置 NULL 用 `g.Map{"col": nil}`；状态/类型赋枚举 `.Code()` 字符串。
+
+## gredis
+
+- Redis 只存字节；struct/map/slice 参数会被自动 JSON 序列化（`[]byte` 原样），已是 JSON 字符串的不要再序列化一次。
+- 命令按数据形状选：单值 `Set/Get`；哈希 `HSet/HGet`，未知字段集合 `HGetAll`，已知字段 `HMGet`（按位置、无字段名）；用 `HSet` 不用已废弃的 `HMSet`。
+- 读取用 gvar：缺失键返回 nil gvar，先 `IsNil()`；JSON 对象/数组字符串可 `Scan/Struct/Structs`；`HGetAll` 的 map 形态不能整体映射为实体切片，需取字段值逐条映射；嵌套字段用 gjson 取；数值转字段名读写两侧统一 `gconv.String`。
+- 单 key `Set` 天然原子；多命令原子用 pipeline/MULTI/Lua，不做手工临时 key 补偿；能一次取回（MGet/HMGet/HGetAll）不循环单取。
+- 底层错误记日志不透传客户端；注意对 key 用错命令的 WRONGTYPE；key 集中常量化、统一前缀，临时数据设 TTL，只增不减的结构要有清理策略。
+
+## 错误码
+
+- 每个服务 `internal/exception` 用 `apiError(code, msg)` 注册业务码并启动查重；业务码不用 HTTP 风格，各服务独占号段、跨服务不撞码。
+- logic 中先 `g.Log().Errorf` 记底层错误，再 `gerror.NewCode(exception.Xxx)` 返回；禁止把 `gerror.Wrap` 直接返回给 API（会变成通用 code 50 且泄露内部错误文本）。
+- 用户可见消息写在码定义里，调用处不覆盖；具体业务校验拆专属码，失去引用的通用码即删。
