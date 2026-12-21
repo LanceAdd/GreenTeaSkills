@@ -28,7 +28,7 @@ description: >-
 ## api/v1 实体
 
 - 一文件一对 Req/Res，结构体 `操作+Req/Res`；Req 嵌 `g.Meta` 声明 path/method/tags/summary，需鉴权加 `login:"true"`；字段带 `json`（camelCase）/`dc`/`v` 标签。
-- 列表响应用切片别名（`type XxxRes = []*XxxItem`），不包 list 字段；状态/类型用枚举，业务数据用强类型结构，不用裸 string/int。
+- 列表响应用切片别名（`type XxxRes = []*XxxItem`），不包 list 字段；状态/类型用枚举（写法见 `examples/enums/`），业务数据用强类型结构，不用裸 string/int。
 
 ## gdb / dao
 
