@@ -9,6 +9,7 @@
 - `skills/gt-constant-extraction` — 编写、修改或审阅时，改动碰到字符串或数字字面量（含改动行上原有的）：先盘点，再判断是否提取为常量，以及放在哪、怎么命名。
 - `skills/gt-comment-cleanup` — 清理注释：代码足够清晰就不写注释；删复述、历史、过时内容，只留代码看不出来的约束和原因。
 - `skills/gt-output-style` — 统一回复写法：先给结论，位置紧跟关键代码片段，不写过程废话；PR 审查先给总结论，问题按严重程度排序。
+- `skills/gt-pr-review-comment` — 给 GitHub PR 发或改审察评论的写法：一句总述、每条一段（是什么/在哪/怎么改）、同一信息只写一次、小项合并、200~600 字、自包含不引用对话前情。
 - `skills/gt-go-linux-env` — 宿主是 Windows/macOS 或工具链不完整时，在 Linux 容器里跑 Go 编译、测试、-race、基准、覆盖率：先探测宿主能力，快检查留本机、容器只做本机做不了的；挂模块缓存 + TZ + MSYS_NO_PATHCONV，环境类失败先在基线复跑再归因。
 - `skills/gt-network-proxy` — 外网 HTTPS 需本地代理或大陆线路差（含限流）时的排障流程：网络不畅先问用户一次是否走代理，探针确认后只给失败命令加 HTTP(S)_PROXY（cargo/pip 等同样适用），不认环境变量的包管理器用自身配置或镜像源，git 优先 SSH 或单命令 -c http.proxy，Go 用 GOPROXY/离线缓存；不写死地址和凭据。
 - `skills/gt-reference-sources` — 需要借鉴或对照外部实现时优先用本地源码：记忆里已登记的直接命中；没有先问用户，确需拉取就在仓库外浅克隆并登记路径/版本；引用带 file:line，不把参考源码放进项目。
@@ -26,6 +27,7 @@
 | 清理或审查注释，含每次改动后审查涉及的注释 | `gt-comment-cleanup` |
 | 编写、修改或审阅时改动碰到字符串或数字字面量，含改动行上原有的 | `gt-constant-extraction` |
 | 所有用户可见回复，含 PR 审查输出 | `gt-output-style` |
+| 给 GitHub PR 发或改审察评论（含补充审查、PATCH 修改） | `gt-pr-review-comment` |
 | Go 验证需要 Linux 语义、-race、CI 对齐或可复现基准 | `gt-go-linux-env` |
 | git/gh/curl/下载命令或语言包管理器（cargo/pip/npm/Go/Maven…）因网络代理失败、限流或网络不畅 | `gt-network-proxy` |
 | 需要借鉴或对照外部库、框架、协议实现 | `gt-reference-sources` |
