@@ -8,8 +8,8 @@ description: >-
   a line number alone is not evidence; use a diff or side-by-side snippet for comparisons.
   In a PR review, give one overall verdict first, then each finding with its location,
   snippet, and minimal fix, ordered by severity. If there is no code to cite, give the
-  conclusion and say what was not verified. Do not invent a snippet. This is an agent
-  procedure, not a tutorial to explain to the user.
+  conclusion and its basis; never invent a snippet. This is an agent procedure, not a
+  tutorial to explain to the user.
 ---
 
 # 怎么回复
@@ -29,7 +29,7 @@ description: >-
 - 先写 `path/file.go:123`，紧跟着贴片段。
 - 片段只留能证明该结论的那几行，不贴整文件，也不用文字转述代码。
 - 一处结论对应一处片段。多个位置就多组，不要只列路径。
-- 没读到代码、没验证就直说。不要用「应该」「可能」掩盖，也不要编片段。
+- 没读到代码、没验证就直说，不要用「应该」「可能」掩盖；没有代码可引时直接给结论和依据，不硬凑片段、不编片段。
 
 ## 做对比
 
@@ -60,6 +60,7 @@ fdMap[schemeHttps]
 - 再给 `文件:行号` 和对应的关键片段。
 - 指出问题时给最小修改，能贴修改后的代码就贴。
 - 不复述 diff 和 PR 描述。
+- 发到 GitHub 的 PR 评论按 gt-pr-review-comment。
 
 ## 写进度
 
