@@ -2,7 +2,8 @@
 name: gt-pr-review-comment
 description: >-
   How to write a GitHub PR review comment (issue comment, review body, follow-up review or
-  PATCH edit). Use when posting or editing review comments on GitHub PRs. Open with one
+  PATCH edit). Use when posting or editing review comments on GitHub PRs. Never post or
+  edit until the full draft has been shown to the user and confirmed. Open with one
   sentence stating the verdict; each finding is one short paragraph — what, where
   (file:line) with the key code snippet right after it, how to fix; write each fact once
   (never list findings in a summary and then repeat them in detail); merge minor items;
@@ -17,12 +18,13 @@ description: >-
 
 ## 规则
 
-1. 开头一句总述：结论或整体判断，不铺垫。
-2. 每个问题一段：是什么、在哪（`file:line`），下一行紧跟关键代码片段——只有行号不算证据；再写怎么改。片段只留能证明结论的几行，不铺验证过程。
-3. 同一信息只写一次：顶部摘要列过就不再逐条展开；链接不贴两遍。
-4. 小问题合并成一段，不单独编号；条数太多只留需要处理的。
-5. 篇幅：文字一般 200~600 字，问题多的 PR 也尽量压到千字内；代码片段只留关键几行，发出前删一遍能删的句子。
-6. 自包含：不引用对话里的前情（未发到 GitHub 的审察、本地过程）；本地验证写明是谁跑的。
+1. 先审后发：把拟好的评论全文原样展示给用户审阅，确认内容并得到明确同意后再发布（`gh pr comment`、`gh pr review`、PATCH 修改同理）；用户没同意不发。
+2. 开头一句总述：结论或整体判断，不铺垫。
+3. 每个问题一段：是什么、在哪（`file:line`），下一行紧跟关键代码片段——只有行号不算证据；再写怎么改。片段只留能证明结论的几行，不铺验证过程。
+4. 同一信息只写一次：顶部摘要列过就不再逐条展开；链接不贴两遍。
+5. 小问题合并成一段，不单独编号；条数太多只留需要处理的。
+6. 篇幅：文字一般 200~600 字，问题多的 PR 也尽量压到千字内；代码片段只留关键几行，发出前删一遍能删的句子。
+7. 自包含：不引用对话里的前情（未发到 GitHub 的审察、本地过程）；本地验证写明是谁跑的。
 
 ## 模板
 
