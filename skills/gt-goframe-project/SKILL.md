@@ -67,6 +67,7 @@ description: >-
 - `api/<模块>/<模块>.go`、`internal/controller`、`internal/service`、`internal/database/generate`（路径由 hack/config.yaml 的 path 指定）由 gf CLI 生成勿手改；新增接口 = 手写 `api/*/v1` → `gf gen ctrl` → controller 填转发 → 实现 logic → `gf gen service`；表变更后 `gf gen dao`。`api/*/v1`、`internal/logic`、`internal/cmd`、`internal/boot` 手写。
 - gf 命令在服务模块根目录（hack/config.yaml 所在目录）执行；controller 生成布局为 `internal/controller/<模块>/{<模块>.go, <模块>_new.go, <模块>_v1_<method>.go}`，方法体是 `gerror.NewCode(gcode.CodeNotImplemented)` 骨架，手工填成一行 `return service.<模块>.<方法>(ctx, req)`，重新生成不覆盖已填的方法。
 - 生成与构建参数配 `hack/config.yaml`：`gfcli.gen.dao`（`link`、`path: ./internal/database/generate`、`stdTime/withTime/clear/noModelComment`）、`gfcli.build`（产物名/平台/path），示例见 `examples/hack-config.md`。
+- `internal/logic` 中 import 服务内 `api/*/v1` 统一无别名（`"<module>/api/x/v1"`，不写 `v1 "<module>/api/x/v1"`）：`gf gen service` 按 logic 文件的原始 import 字符串收集去重，同一 logic 包混用两种写法会把两条同路径 import 都写进生成的 service 文件，直接重复 import 编译失败。
 
 ## 启动装配
 
