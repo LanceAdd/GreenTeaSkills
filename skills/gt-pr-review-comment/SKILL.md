@@ -4,7 +4,7 @@ description: >-
   How to write a GitHub PR review comment (issue comment, review body, follow-up review or
   PATCH edit). Use when posting or editing review comments on GitHub PRs. Open with one
   sentence stating the verdict; each finding is one short paragraph — what, where
-  (file:line), how to fix — with at most one sentence of evidence; write each fact once
+  (file:line) with the key code snippet right after it, how to fix; write each fact once
   (never list findings in a summary and then repeat them in detail); merge minor items;
   keep normal comments to 200-600 characters and large PRs under about 1000; make the
   comment self-contained, with no references to private chat history. This is an agent
@@ -18,17 +18,17 @@ description: >-
 ## 规则
 
 1. 开头一句总述：结论或整体判断，不铺垫。
-2. 每个问题一段：是什么、在哪（`file:line`）、怎么改。证据最多一句，不铺验证过程。
+2. 每个问题一段：是什么、在哪（`file:line`），下一行紧跟关键代码片段——只有行号不算证据；再写怎么改。片段只留能证明结论的几行，不铺验证过程。
 3. 同一信息只写一次：顶部摘要列过就不再逐条展开；链接不贴两遍。
 4. 小问题合并成一段，不单独编号；条数太多只留需要处理的。
-5. 篇幅：一般 200~600 字，问题多的 PR 也尽量压到千字内；发出前删一遍能删的句子。
+5. 篇幅：文字一般 200~600 字，问题多的 PR 也尽量压到千字内；代码片段只留关键几行，发出前删一遍能删的句子。
 6. 自包含：不引用对话里的前情（未发到 GitHub 的审察、本地过程）；本地验证写明是谁跑的。
 
 ## 模板
 
 一句总述（整体判断）。
 
-1. 问题是什么、会有什么后果；建议怎么改（`file.go:123`）。
+1. 问题是什么、会有什么后果（`file.go:123`），下一行贴关键代码片段；建议怎么改。
 2. ……
 
 小项合并成一段一句话带过。
@@ -36,5 +36,5 @@ description: >-
 ## 常见过度写法
 
 - 摘要列完所有问题，下面又逐条整段展开：同一信息写两遍。
-- 每条都"问题 + 实测证据 + 建议"三段铺开：证据一句带过即可。
+- 每条都「问题 + 实测过程 + 建议」三段铺开：只贴能证明结论的几行片段，验证过程不铺。
 - 清理项等小问题单独编号：合并成一段。
