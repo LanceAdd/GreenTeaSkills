@@ -7,9 +7,9 @@ description: >-
   sentences; pair every path/file.go:123 with the key code snippet immediately after it —
   a line number alone is not evidence; use a diff or side-by-side snippet for comparisons.
   In a PR review, give one overall verdict first, then each finding with its location,
-  snippet, and minimal fix, ordered by severity. If there is no code to cite, give the
-  conclusion and its basis; never invent a snippet. This is an agent procedure, not a
-  tutorial to explain to the user.
+  snippet, and (when clearly better) a minimal fix, ordered by severity. If there is no
+  code to cite, give the conclusion and its basis; never invent a snippet. This is an
+  agent procedure, not a tutorial to explain to the user.
 ---
 
 # 怎么回复
@@ -58,7 +58,7 @@ fdMap[schemeHttps]
 - 先给判断：对、不对、推荐、不推荐，一句话理由。
 - 审 PR 先给总结论：可以合入、有条件合入或不可以合入；多条问题按严重程度排序。
 - 再给 `文件:行号` 和对应的关键片段。
-- 指出问题时给最小修改，能贴修改后的代码就贴。
+- 修改建议按问题类型给：改法确定更优时给最小修改，能贴修改后的代码就贴；设计层问题或不确定最佳改法时只指出问题与后果（可给方向），不硬凑最小修改。
 - 不复述 diff 和 PR 描述。
 - 发到 GitHub 的 PR 评论按 gt-pr-review-comment。
 
