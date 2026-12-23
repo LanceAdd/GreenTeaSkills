@@ -4,8 +4,9 @@ description: >-
   How to write a GitHub PR review comment (issue comment, review body, follow-up review or
   PATCH edit). Use when posting or editing review comments on GitHub PRs. Never post or
   edit until the full draft has been shown to the user and confirmed. Open with one
-  sentence stating the verdict; each finding is one short paragraph — what, where
-  (file:line) with the key code snippet right after it, how to fix; write each fact once
+  sentence stating the verdict (mergeable / mergeable with conditions / not mergeable) and
+  order findings by severity; each finding is one short paragraph — what, where
+  (file:line) with the key code snippet right after it, minimal fix; write each fact once
   (never list findings in a summary and then repeat them in detail); merge minor items;
   keep normal comments to 200-600 characters and large PRs under about 1000; make the
   comment self-contained, with no references to private chat history. This is an agent
@@ -19,16 +20,18 @@ description: >-
 ## 规则
 
 1. 先审后发：把拟好的评论全文原样展示给用户审阅，确认内容并得到明确同意后再发布（`gh pr comment`、`gh pr review`、PATCH 修改同理）；用户没同意不发。
-2. 开头一句总述：结论或整体判断，不铺垫。
-3. 每个问题一段：是什么、在哪（`file:line`），下一行紧跟关键代码片段——只有行号不算证据；再写怎么改。片段只留能证明结论的几行，不铺验证过程。
-4. 同一信息只写一次：顶部摘要列过就不再逐条展开；链接不贴两遍。
-5. 小问题合并成一段，不单独编号；条数太多只留需要处理的。
-6. 篇幅：文字一般 200~600 字，问题多的 PR 也尽量压到千字内；代码片段只留关键几行，发出前删一遍能删的句子。
-7. 自包含：不引用对话里的前情（未发到 GitHub 的审察、本地过程）；本地验证写明是谁跑的。
+2. 开头一句总述：可以合入、有条件合入或不可以合入，一句话理由，不铺垫；多条问题按严重程度排序。
+3. 每个问题一段：是什么、在哪（`file:line`），下一行紧跟关键代码片段——只有行号不算证据；再写最小修改，能贴修改后的代码就贴。片段只留能证明结论的几行，不贴整文件、不用文字转述代码，不铺验证过程。
+4. 没读到代码、没验证就直说，不写没验证的结论；不用「应该」「可能」掩盖，不编片段。
+5. 同一信息只写一次：顶部摘要列过就不再逐条展开；链接不贴两遍；不复述 diff 和 PR 描述。
+6. 小问题合并成一段，不单独编号；条数太多只留需要处理的。
+7. 篇幅：文字一般 200~600 字，问题多的 PR 也尽量压到千字内；代码片段只留关键几行，发出前删一遍能删的句子。
+8. 自包含：不引用对话里的前情（未发到 GitHub 的审察、本地过程）；本地验证写明是谁跑的。
+9. 用词：短句少形容词；不用 emoji；标识符、命令、路径用 inline code；不为了格式加标题、表格、列表。
 
 ## 模板
 
-一句总述（整体判断）。
+一句总述（可以合入 / 有条件合入 / 不可以合入）。
 
 1. 问题是什么、会有什么后果（`file.go:123`），下一行贴关键代码片段；建议怎么改。
 2. ……
