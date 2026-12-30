@@ -3,11 +3,12 @@ name: gt-code-shape
 description: >-
   How to keep code shape explicit and minimal: remove indirection that adds no
   semantics, keep file names aligned with their responsibilities, and share
-  helpers only for a stated contract. MUST use when writing, editing, or
-  reviewing code that adds, removes, or keeps a helper, or splits or merges
-  files, even when the user never mentions structure. Do this: before adding a
-  helper, wrapper, or file split, state the semantics it adds; if you cannot,
-  inline it. After every code edit, route the comments the change touches to
+  helpers only for a stated contract. MUST use when writing, editing, reviewing,
+  or proposing code changes, or when asked to inspect project or code
+  organization, even when the user never mentions structure. Do this: before
+  adding a helper, wrapper, or file split, state the semantics it adds; if you
+  cannot, inline it. After every code edit, route the comments the change
+  touches to
   gt-comment-cleanup and the literals to gt-constant-extraction.
 ---
 
