@@ -2,8 +2,9 @@
 name: gt-change-hygiene
 description: >-
   How to iterate on a change and respond to review feedback without carrying history or
-  drift. MUST use when editing existing code, answering review comments, or touching a
-  value, tag, parser, serializer, or validation that another layer also interprets,
+  drift. MUST use when proposing, designing, or editing a change to existing code,
+  answering review comments, or touching a value, tag, parser, serializer, or validation
+  that another layer also interprets,
   even when the user never mentions compatibility or history. Do this: check the release
   line, then ask the user once per change whether historical compatibility is required,
   with the facts and a default recommendation; after the edit, review the diff and

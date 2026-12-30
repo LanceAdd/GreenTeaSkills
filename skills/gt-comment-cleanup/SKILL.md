@@ -3,9 +3,10 @@ name: gt-comment-cleanup
 description: >-
   How to clean up comments: code that is clear needs no comment, and a comment earns
   its place only by stating what the code cannot show. MUST use when asked to clean up,
-  audit, or delete comments, and after every code edit while reviewing the comments the
-  change touches — including one already next to the edited lines — even when the user
-  never mentions comments. Do this: read each comment against what the code does now;
+  audit, or delete comments, when reviewing code or a diff that touches comments, or
+  after every code edit while reviewing the comments the change touches — including one
+  already next to the edited lines — even when the user never mentions comments. Do this:
+  read each comment against what the code does now;
   delete restatements of the code or its names, change history, task references, and
   commented-out code; keep only a non-obvious constraint, ordering, platform or
   implementation difference, security boundary, or the reason behind a surprising

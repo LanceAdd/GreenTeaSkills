@@ -7,12 +7,12 @@ description: >-
   functions or methods), no func variables, fields, or stored closures, no
   unnecessary fallbacks or default-on-error branches (fail fast, keep
   semantic protections), and configuration read only from config files with
-  no environment-variable overrides. MUST use when writing or refactoring Go
-  code that names variables or fields, writes imports or import aliases,
-  defines or uses struct types, adds helpers or func-typed variables/fields
-  or closures, adds error handling, fallback, or default branches, or reads
-  configuration. Thin wrappers and comments are governed by gt-code-shape and
-  gt-comment-cleanup.
+  no environment-variable overrides. MUST use when writing, reviewing, or
+  proposing Go code changes that name variables or fields, write imports or
+  import aliases, define or use struct types, add helpers or func-typed
+  variables/fields or closures, add error handling, fallback, or default
+  branches, or read configuration. Thin wrappers and comments are governed by
+  gt-code-shape and gt-comment-cleanup.
 ---
 
 # Go 代码风格默认值

@@ -4,9 +4,10 @@ description: >-
   GoFrame business project conventions: project skeleton and startup wiring,
   controller/service/logic layering with the gf gen workflow, api/v1
   request/response entities, gdb dao/do/entity access, SQL table design,
-  gredis usage, and business error codes. MUST use when writing, editing, or
-  reviewing code, or answering GoFrame framework behavior questions, in a
-  GoFrame business project. Not for developing the GoFrame framework itself.
+  gredis usage, and business error codes. MUST use when designing, writing,
+  editing, or reviewing code, or answering GoFrame framework behavior
+  questions, in a GoFrame business project. Not for developing the GoFrame
+  framework itself.
 ---
 
 # GoFrame 业务项目开发规范

@@ -4,8 +4,9 @@ description: >-
   How to design caller-facing frameworks, libraries, SDKs, DSLs, CLIs, and
   shared APIs: state the usage contract, validate based on misuse consequence
   and failure timing, fail closed on missing required inputs, and never
-  compensate for misuse. MUST use when designing, implementing, or changing a
-  caller-facing framework, library, SDK, DSL, CLI, or shared API, and when
+  compensate for misuse. MUST use when designing, implementing, reviewing, or
+  changing a caller-facing framework, library, SDK, DSL, CLI, or shared API,
+  and when
   adding or changing a default, fallback, silent replacement, or validation
   branch on that path, even when the user never mentions framework design,
   validation, or fallback. After the edit, review those branches in the diff
