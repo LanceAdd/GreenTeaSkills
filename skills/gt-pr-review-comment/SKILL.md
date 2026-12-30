@@ -2,7 +2,8 @@
 name: gt-pr-review-comment
 description: >-
   How to write a GitHub PR review comment (issue comment, review body, follow-up review or
-  PATCH edit). Use when posting or editing review comments on GitHub PRs. Never post or
+  PATCH edit). MUST use when reviewing a GitHub PR or posting or editing review comments
+  on GitHub PRs: after a local review, ask once whether to draft a GitHub comment. Never post or
   edit until the full draft has been shown to the user and confirmed. Open with one
   sentence stating the verdict (mergeable / mergeable with conditions / not mergeable) and
   order findings by severity; each finding is one short paragraph — what, where
@@ -20,16 +21,17 @@ description: >-
 
 ## 规则
 
-1. 先审后发：把拟好的评论全文原样展示给用户审阅，确认内容并得到明确同意后再发布（`gh pr comment`、`gh pr review`、PATCH 修改同理）；用户没同意不发。
-2. 开头一句总述：可以合入、有条件合入或不可以合入，一句话理由，不铺垫；多条问题按严重程度排序。
-3. 每个问题一段：是什么、在哪（`file:line`），下一行紧跟关键代码片段——只有行号不算证据。片段只留能证明结论的几行，不贴整文件、不用文字转述代码，不铺验证过程。
-4. 修改建议按问题类型给：改法确定更优时给最小修改，能贴修改后的代码就贴；设计层问题或不确定最佳改法时只指出问题与后果（可给方向），不硬凑最小修改。
-5. 没读到代码、没验证就直说，不写没验证的结论；不用「应该」「可能」掩盖，不编片段。
-6. 同一信息只写一次：顶部摘要列过就不再逐条展开；链接不贴两遍；不复述 diff 和 PR 描述。
-7. 小问题合并成一段，不单独编号；条数太多只留需要处理的，先删次要问题，不删证据片段。
-8. 篇幅：文字一般 200~600 字，问题多的 PR 也尽量压到千字内；代码片段只留关键几行，发出前删一遍能删的句子。
-9. 自包含：不引用对话里的前情（未发到 GitHub 的审察、本地过程）；本地验证写明是谁跑的。
-10. 用词：短句少形容词；不用 emoji；标识符、命令、路径用 inline code；不为了格式加标题、表格、列表。
+1. 审完 PR 主动问一次是否要把评审写成 GitHub 评论；用户要写才起草。
+2. 先审后发：把拟好的评论全文原样展示给用户审阅，确认内容并得到明确同意后再发布（`gh pr comment`、`gh pr review`、PATCH 修改同理）；用户没同意不发。
+3. 开头一句总述：可以合入、有条件合入或不可以合入，一句话理由，不铺垫；多条问题按严重程度排序。
+4. 每个问题一段：是什么、在哪（`file:line`），下一行紧跟关键代码片段——只有行号不算证据。片段只留能证明结论的几行，不贴整文件、不用文字转述代码，不铺验证过程。
+5. 修改建议按问题类型给：改法确定更优时给最小修改，能贴修改后的代码就贴；设计层问题或不确定最佳改法时只指出问题与后果（可给方向），不硬凑最小修改。
+6. 没读到代码、没验证就直说，不写没验证的结论；不用「应该」「可能」掩盖，不编片段。
+7. 同一信息只写一次：顶部摘要列过就不再逐条展开；链接不贴两遍；不复述 diff 和 PR 描述。
+8. 小问题合并成一段，不单独编号；条数太多只留需要处理的，先删次要问题，不删证据片段。
+9. 篇幅：文字一般 200~600 字，问题多的 PR 也尽量压到千字内；代码片段只留关键几行，发出前删一遍能删的句子。
+10. 自包含：不引用对话里的前情（未发到 GitHub 的审察、本地过程）；本地验证写明是谁跑的。
+11. 用词按 gt-output-style。
 
 ## 模板
 
