@@ -11,10 +11,11 @@ description: >-
   (mergeable / mergeable with conditions / not mergeable), findings ordered by severity,
   each a short paragraph — what, where (file:line) with the key code snippet right after
   it, minimal fix only when clearly better. A reply names the commits that address the
-  findings, groups changes by file, and lists the verification actually run. Write each
-  fact once per language; merge minor items; keep normal comments to 200-600 characters
-  per language; make the comment self-contained. This is an agent procedure, not a
-  tutorial to explain to the user.
+  findings, groups changes by file, and lists the verification actually run. Ask before
+  submitting an approval for a mergeable verdict and before resolving addressed review
+  threads after a reply. Write each fact once per language; merge minor items; keep
+  normal comments to 200-600 characters per language; make the comment self-contained.
+  This is an agent procedure, not a tutorial to explain to the user.
 ---
 
 # 怎么写 PR 审察评论
@@ -25,16 +26,18 @@ description: >-
 
 1. 审完 PR 主动问一次是否要把评审写成 GitHub 评论；用户要写才起草。
 2. 先审后发：把拟好的评论全文原样展示给用户审阅，确认内容并得到明确同意后再发布（`gh pr comment`、`gh pr review`、PATCH 修改同理）；用户没同意不发。
-3. 公开评论写中英双语两段：先简体中文、后英文，中间空行分隔，不加 `[EN]`/`[ZH]` 等语言标签或分割线；两段各自完整表达同一内容，不一边详细一边摘要；文件路径、行号、命令、代码标识符和 `@mention` 两段保持原样。
-4. 审查评论开头一句总述：可以合入、有条件合入或不可以合入，一句话理由，不铺垫；多条问题按严重程度排序。
-5. 每个问题一段：是什么、在哪（`file:line`），下一行紧跟关键代码片段——只有行号不算证据。片段只留能证明结论的几行，不贴整文件、不用文字转述代码，不铺验证过程。
-6. 修改建议按问题类型给：改法确定更优时给最小修改，能贴修改后的代码就贴；设计层问题或不确定最佳改法时只指出问题与后果（可给方向），不硬凑最小修改。
-7. 没读到代码、没验证就直说，不写没验证的结论；不用「应该」「可能」掩盖，不编片段。
-8. 同一信息只写一次（双语时每种语言内各自只写一次）：顶部摘要列过就不再逐条展开；链接不贴两遍；不复述 diff 和 PR 描述。
-9. 小问题合并成一段，不单独编号；条数太多只留需要处理的，先删次要问题，不删证据片段。
-10. 篇幅：文字一般 200~600 字（双语按单语言计），问题多的 PR 也尽量压到千字内；代码片段只留关键几行，发出前删一遍能删的句子。
-11. 自包含：不引用对话里的前情（未发到 GitHub 的审察、本地过程）；本地验证写明是谁跑的（PR 作者本人跑的省略主语即可）。
-12. 用词按 gt-output-style。
+3. 审查结论为「可以合入」时，确认草稿时顺带问一次：发普通评论，还是以 Approve 审查提交；选 Approve 用 `gh pr review --approve --body` 提交确认过的同一份文本。「有条件合入」「不可以合入」只发评论，不 Approve；不 Approve 时也不给 PR 贴自造的通过标签（`bot-approved` 等属于自动审察 bot，不要人工贴）。
+4. 回复审阅意见发布后，主动问一次是否把本轮已处理的 review thread 标为 resolved；确认后先查 thread 列表，只对本轮实际处理过的条目（路径/行号能对上）逐条 GraphQL `resolveReviewThread`，未处理或部分处理的不动；resolved 只是收尾，不等于通过，仍需审阅者重新 review；被 GitHub 拒绝（权限不足）时如实报告，不绕过。
+5. 公开评论写中英双语两段：先简体中文、后英文，中间空行分隔，不加 `[EN]`/`[ZH]` 等语言标签或分割线；两段各自完整表达同一内容，不一边详细一边摘要；文件路径、行号、命令、代码标识符和 `@mention` 两段保持原样。
+6. 审查评论开头一句总述：可以合入、有条件合入或不可以合入，一句话理由，不铺垫；多条问题按严重程度排序。
+7. 每个问题一段：是什么、在哪（`file:line`），下一行紧跟关键代码片段——只有行号不算证据。片段只留能证明结论的几行，不贴整文件、不用文字转述代码，不铺验证过程。
+8. 修改建议按问题类型给：改法确定更优时给最小修改，能贴修改后的代码就贴；设计层问题或不确定最佳改法时只指出问题与后果（可给方向），不硬凑最小修改。
+9. 没读到代码、没验证就直说，不写没验证的结论；不用「应该」「可能」掩盖，不编片段。
+10. 同一信息只写一次（双语时每种语言内各自只写一次）：顶部摘要列过就不再逐条展开；链接不贴两遍；不复述 diff 和 PR 描述。
+11. 小问题合并成一段，不单独编号；条数太多只留需要处理的，先删次要问题，不删证据片段。
+12. 篇幅：文字一般 200~600 字（双语按单语言计），问题多的 PR 也尽量压到千字内；代码片段只留关键几行，发出前删一遍能删的句子。
+13. 自包含：不引用对话里的前情（未发到 GitHub 的审察、本地过程）；本地验证写明是谁跑的（PR 作者本人跑的省略主语即可）。
+14. 用词按 gt-output-style。
 
 ## 模板
 
@@ -58,6 +61,16 @@ description: >-
 - ……
 
 验证：<实际跑过的检查>
+```
+
+## 发布与收尾
+
+- 通过并获准 Approve：`gh pr review <n> --approve --body-file <已确认的评论文件>`，正文就是确认过的那份评论。
+- 回复审阅意见并获准 resolve thread：先列出 thread，再根据获准的条目 id 逐条 resolve。
+
+```bash
+gh api graphql -f query='query { repository(owner: "OWNER", name: "REPO") { pullRequest(number: N) { reviewThreads(first: 100) { nodes { id isResolved path comments(first: 1) { nodes { author { login } } } } } } } }'
+gh api graphql -f query='mutation { resolveReviewThread(input: {threadId: "THREAD_ID"}) { thread { isResolved } } }'
 ```
 
 ## 常见过度写法
