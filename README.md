@@ -9,7 +9,7 @@
 - `skills/gt-constant-extraction` — 编写、修改或审阅时，改动碰到字符串或数字字面量（含改动行上原有的）：先盘点，再判断是否提取为常量，以及放在哪、怎么命名。
 - `skills/gt-comment-cleanup` — 清理或审查注释（审代码/diff 时、每次改动后涉及到的）：代码足够清晰就不写注释；删复述、历史、过时内容，只留代码看不出来的约束和原因。
 - `skills/gt-output-style` — 统一回复写法：先给结论，位置紧跟关键代码片段，不写过程废话；PR 审查先给总结论，问题按严重程度排序。
-- `skills/gt-pr-review-comment` — GitHub PR 评审评论的写法：审完 PR 主动问是否生成评论，先展示全文给用户确认再发布；一句总述、每条一段（是什么/在哪/怎么改）、同一信息只写一次、小项合并、200~600 字、自包含不引用对话前情。
+- `skills/gt-pr-review-comment` — GitHub PR 评审评论与作者回复的写法：审完 PR 主动问是否生成评论，先展示全文给用户确认再发布；公开评论中英双语两段（先中文后英文、空行分隔、无语言标签、各自完整）；审查评论一句总述、每条一段（是什么/在哪/怎么改）、同一信息只写一次、小项合并、200~600 字、自包含不引用对话前情；回复审阅意见按文件归组、标明 commit、写验证段。
 - `skills/gt-pr-doc` — 写本机 PR 文档（`PR-<slug>.md`，兼作 PR 描述）和待办（`TODO-PR-<slug>.md`）：`## Title` 代码块放英文 commit 风格标题、正文中文；固定章节背景/变更/兼容性/验证/影响/测试/改动文件/提交；性能基准用一行一场景的箭头表；贴 GitHub 正文去掉标题块；只写实际做了什么，不写本机内容和放弃的方案。
 - `skills/gt-go-linux-env` — 宿主是 Windows/macOS 或工具链不完整时，在 Linux 容器里跑 Go 编译、测试、-race、基准、覆盖率：先探测宿主能力，快检查留本机、容器只做本机做不了的；挂模块缓存 + TZ + MSYS_NO_PATHCONV，环境类失败先在基线复跑再归因。
 - `skills/gt-network-proxy` — 外网 HTTPS 需本地代理或大陆线路差（含限流）时的排障流程：网络不畅先问用户一次是否走代理，探针确认后只给失败命令加 HTTP(S)_PROXY（cargo/pip 等同样适用），不认环境变量的包管理器用自身配置或镜像源，git 优先 SSH 或单命令 -c http.proxy，Go 用 GOPROXY/离线缓存；不写死地址和凭据。
@@ -28,7 +28,7 @@
 | 清理或审查注释，含审代码/diff 和每次改动后涉及的注释 | `gt-comment-cleanup` |
 | 编写、修改或审阅时改动碰到字符串或数字字面量，含改动行上原有的 | `gt-constant-extraction` |
 | 所有用户可见回复，含 PR 审查输出 | `gt-output-style` |
-| 审 GitHub PR，或给 GitHub PR 发或改审察评论（含补充审查、PATCH 修改） | `gt-pr-review-comment` |
+| 审 GitHub PR，给 GitHub PR 发或改审察评论（含补充审查、PATCH 修改），或作为 PR 作者回复审阅意见 | `gt-pr-review-comment` |
 | 写或修改 PR 文档（PR-<slug>.md）、PR 描述或 TODO-PR-<slug>.md | `gt-pr-doc` |
 | Go 验证需要 Linux 语义、-race、CI 对齐或可复现基准 | `gt-go-linux-env` |
 | git/gh/curl/下载命令或语言包管理器（cargo/pip/npm/Go/Maven…）因网络代理失败、限流或网络不畅 | `gt-network-proxy` |
